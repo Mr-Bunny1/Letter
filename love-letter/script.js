@@ -41,7 +41,7 @@ const CONFIG = {
     "Dear {name},",
     "This little moment is now a beautiful memory.",
     "Thank you for making this day extra special.",
-    "Here's to more smiles, laughter, beautiful moments, and countless reasons to be happy together.",
+    "May our days always be filled with love, laughter, beautiful and romantic moments, making more memories, and cherishing every moment together.",
     "Sending you the biggest virtual hug! ❤️"
   ],
   signature: "With lots of love,\nYour Pyaro Bacha Sandesh 💌",
