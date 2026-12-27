@@ -36,7 +36,7 @@ const CONFIG = {
   question: "Will You Be Mine Forever, Dear {name}? ❤️",
   subtitle: "Just one little question from that person who is crazy about you.",
   yayTitle: "YAYYYYY! ❤️",
-  yaySub: "You Just Made that person's Heart Very Happy!",
+  yaySub: "You Just Made My Heart Very Happy hehe!",
   yay: [
     "Dear {name},",
     "This little moment is now a beautiful memory.",
