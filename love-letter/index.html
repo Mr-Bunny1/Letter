@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7c9da">
+  <title>A Little Something For You 💌</title>
+  <meta name="description" content="Someone has something special for you.">
+  <!-- Fonts are optional: elegant system fallbacks are used when offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Atmosphere: warm light, soft blurred orbs and the particle canvases -->
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="warm" aria-hidden="true"></div>
+  <div class="grey" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="party" aria-hidden="true"></canvas>
+
+  <div class="sound" role="group" aria-label="Sound controls">
+    <button type="button" id="muteBtn" aria-pressed="false" aria-label="Mute sound">🔊</button>
+    <input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume">
+  </div>
+
+  <main>
+    <!-- 1. Envelope -->
+    <section id="home" class="screen">
+      <p class="tagline">Someone has something special for you...</p>
+      <div class="scene" aria-hidden="true">
+        <span class="deco d1">♥</span><span class="deco d2">✦</span><span class="deco d3">♥</span>
+        <div class="floater">
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-letter"><span>For You</span><b>♥</b><i></i><i></i><i></i></div>
+            <div class="env-front"></div>
+            <div class="env-flap"><div class="face outer"></div><div class="face inner"></div></div>
+            <div class="seal"><span class="half left"></span><span class="half right"></span><b>♥</b></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="heart-title">Open Your Heart ❤️</h1>
+      <button type="button" class="btn primary beat" id="openBtn">Open Your Love Letter 💌</button>
+    </section>
+
+    <!-- 2. Letter (text comes from CONFIG in script.js) -->
+    <section id="reading" class="screen" hidden>
+      <div class="paper-stack">
+        <article class="paper" aria-labelledby="letterTitle">
+          <span class="corner tl">❦</span><span class="corner br">❦</span>
+          <h2 id="letterTitle" tabindex="-1"></h2>
+          <div class="divider" aria-hidden="true">— ♥ —</div>
+          <div id="letterBody"></div>
+          <div id="letterEnd"></div>
+        </article>
+        <nav class="page-controls" aria-label="Letter page navigation">
+          <button type="button" class="btn ghost" id="previousPageBtn" disabled>← Previous</button>
+          <span id="pageIndicator" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="btn ghost" id="nextPageBtn" disabled>Next →</button>
+        </nav>
+      </div>
+      <button type="button" class="btn ghost" id="skipBtn">Skip this page's typing</button>
+      <button type="button" class="btn primary beat" id="surpriseBtn" hidden>Okay, One Last Little Surprise... 💗</button>
+    </section>
+
+    <!-- 4. Celebration and acceptance card -->
+    <section id="accepted" class="screen" hidden>
+      <article class="card" aria-labelledby="yayTitle">
+        <span class="flower f1" aria-hidden="true">🌸</span><span class="flower f2" aria-hidden="true">🌷</span>
+        <span class="flower f3" aria-hidden="true">🌹</span><span class="flower f4" aria-hidden="true">🌸</span>
+        <svg class="glow-heart" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 85C20 62 5 46 5 28 5 14 16 5 28 5c10 0 18 6 22 14 4-8 12-14 22-14 12 0 23 9 23 23 0 18-15 34-45 57Z"/></svg>
+        <h2 id="yayTitle" tabindex="-1"></h2>
+        <h3 id="yaySub"></h3>
+        <div id="yayBody"></div>
+        <p class="sign" id="yaySign"></p>
+      </article>
+      <div class="actions">
+        <button type="button" class="btn primary" id="shareBtn">Share Our Special Moment 💝</button>
+        <button type="button" class="btn ghost" id="downloadBtn">Download card as PNG ⬇</button>
+        <button type="button" class="btn link" id="replayBtn">Back to the Beginning</button>
+      </div>
+    </section>
+
+    <!-- 5. Gentle "no" -->
+    <section id="declined" class="screen" hidden>
+      <div class="broken" aria-hidden="true">
+        <svg viewBox="0 0 100 90">
+          <path class="bl" d="M50 19C46 11 38 5 28 5 16 5 5 14 5 28c0 18 15 34 45 57L43 66l11-15-11-15Z"/>
+          <path class="br" d="M50 19c4-8 12-14 22-14 12 0 23 9 23 23 0 18-15 34-45 57L43 66l11-15-11-15Z"/>
+        </svg>
+      </div>
+      <div class="note" id="noBody" tabindex="-1"></div>
+      <button type="button" class="btn primary" id="homeBtn">Back to the Beginning</button>
+    </section>
+  </main>
+
+  <dialog id="typingChoiceDialog" aria-labelledby="typingChoiceTitle" aria-describedby="typingChoiceDescription">
+    <div class="modal-box">
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span>
+      <div class="modal-heart" aria-hidden="true">💌</div>
+      <h2 id="typingChoiceTitle" tabindex="-1">How would you like to read it?</h2>
+      <p id="typingChoiceDescription">Choose a typing effect or have each page appear instantly.</p>
+      <div class="choices">
+        <button type="button" class="btn primary beat" id="typingOnBtn" autofocus>Type it out ✨</button>
+        <button type="button" class="btn soft" id="typingOffBtn">Show instantly</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. The question. <dialog> gives focus trapping and Esc-to-close. -->
+  <dialog id="modal" aria-labelledby="question" aria-describedby="subtitle">
+    <div class="modal-box">
+      <button type="button" class="close" id="closeBtn" aria-label="Close and go back to the letter">×</button>
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><span class="spark s3" aria-hidden="true">✦</span>
+      <div class="modal-heart" aria-hidden="true">💞</div>
+      <h2 id="question" tabindex="-1" autofocus></h2>
+      <p id="subtitle"></p>
+      <div class="choices">
+        <button type="button" class="btn primary beat" id="yesBtn">YES! ❤️</button>
+        <button type="button" class="btn soft" id="noBtn">NO 💔</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Please turn on JavaScript to open your letter 💌</p></noscript>
+
+  <audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+  <audio id="sfxOpen" src="assets/envelope-sound.mp3" preload="auto"></audio>
+  <audio id="sfxParty" src="assets/celebration-sound.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
